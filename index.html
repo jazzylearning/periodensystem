@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Das Periodensystem – verständlich erklärt</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" type="text/css" />
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colours: {}
+      }
+    }
+  }
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  .ptable { display: grid; grid-template-columns: repeat(18, minmax(34px, 1fr)); gap: 3px; }
+  .cell { aspect-ratio: 1 / 1; border-radius: 5px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size: 0.6rem; line-height:1; cursor:pointer; transition: transform .12s ease, box-shadow .12s ease; padding:2px; }
+  .cell:hover { transform: scale(1.18); box-shadow: 0 6px 18px rgba(0,0,0,.35); z-index:5; }
+  .cell .num { font-size:0.5rem; opacity:.8; }
+  .cell .sym { font-weight:700; font-size:0.85rem; }
+  .legend-box { width:16px; height:16px; border-radius:4px; display:inline-block; }
+  /* Farben nach Stoffklassen */
+  .nichtmetall { background:#bbf7d0; color:#14532d; }
+  .edelgas { background:#c7d2fe; color:#312e81; }
+  .alkali { background:#fecaca; color:#7f1d1d; }
+  .erdalkali { background:#fed7aa; color:#7c2d12; }
+  .halbmetall { background:#fde68a; color:#713f12; }
+  .uebergang { background:#e2e8f0; color:#1e293b; }
+  .hauptmetall { background:#a5f3fc; color:#155e75; }
+  .halogen { background:#5eead4; color:#134e4a; }
+  .lanthanoid { background:#f5d0fe; color:#701a75; }
+  .aktinoid { background:#f0abfc; color:#86198f; }
+  .leer { background:transparent; cursor:default; box-shadow:none !important; }
+  .leer:hover { transform:none; }
+  details > summary { list-style: none; cursor:pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+</style>
+</head>
+<body class="bg-base-200">
+
+<!-- HERO -->
+<div class="hero bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white">
+  <div class="hero-content text-center py-14">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Das Periodensystem der Elemente</h1>
+      <p class="text-lg opacity-90">Die wichtigste „Landkarte" der Chemie – verständlich erklärt für die Oberstufe.
+      Wie ist es aufgebaut? Wofür braucht man es? Und welche Rechnungen kann man damit anstellen?</p>
+      <div class="mt-6 flex flex-wrap gap-2 justify-center">
+        <a href="#aufbau" class="btn btn-sm btn-neutral">Aufbau</a>
+        <a href="#lesen" class="btn btn-sm btn-neutral">Element lesen</a>
+        <a href="#trends" class="btn btn-sm btn-neutral">Trends</a>
+        <a href="#nutzen" class="btn btn-sm btn-neutral">Wofür?</a>
+        <a href="#rechnen" class="btn btn-sm btn-neutral">Rechnen</a>
+        <a href="#quiz" class="btn btn-sm btn-neutral">Quiz</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 py-10 space-y-12">
+
+<!-- EINLEITUNG -->
+<section>
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title text-2xl">🧭 Was ist das Periodensystem überhaupt?</h2>
+      <p>Das <b>Periodensystem der Elemente (PSE)</b> ordnet alle bekannten chemischen Elemente – das sind die rund 118 „Grundbausteine", aus denen die gesamte Materie besteht. Es wurde 1869 maßgeblich von <b>Dmitri Mendelejew</b> entwickelt. Sein genialer Trick: Er ordnete die Elemente nicht zufällig, sondern so, dass Elemente mit <b>ähnlichen Eigenschaften untereinander</b> stehen.</p>
+      <p>Mendelejew ließ sogar <b>Lücken frei</b> für Elemente, die damals noch gar nicht entdeckt waren – und sagte ihre Eigenschaften vorher. Als diese Elemente später gefunden wurden, passten sie genau. Das machte das PSE zu einem der mächtigsten Werkzeuge der Naturwissenschaft.</p>
+      <div class="alert bg-indigo-50 text-indigo-900 border border-indigo-200">
+        <span>💡 <b>Kerngedanke:</b> Die Ordnung erfolgt nach der <b>Ordnungszahl</b> (= Anzahl der Protonen im Atomkern). Diese Zahl ist der „Steckbrief" jedes Elements und kommt nur einmal vor.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INTERAKTIVES PSE -->
+<section id="aufbau">
+  <h2 class="text-2xl font-bold mb-4">🔬 Das interaktive Periodensystem</h2>
+  <p class="mb-4 text-sm opacity-80">Fahre mit der Maus über ein Element oder tippe darauf, um Details zu sehen. Die Farben zeigen die Stoffklassen.</p>
+
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body overflow-x-auto">
+      <div class="ptable min-w-[640px]" id="ptable"></div>
+
+      <!-- Legende -->
+      <div class="flex flex-wrap gap-3 mt-5 text-xs">
+        <span><span class="legend-box alkali"></span> Alkalimetalle</span>
+        <span><span class="legend-box erdalkali"></span> Erdalkalimetalle</span>
+        <span><span class="legend-box uebergang"></span> Übergangsmetalle</span>
+        <span><span class="legend-box hauptmetall"></span> Metalle (Hauptgr.)</span>
+        <span><span class="legend-box halbmetall"></span> Halbmetalle</span>
+        <span><span class="legend-box nichtmetall"></span> Nichtmetalle</span>
+        <span><span class="legend-box halogen"></span> Halogene</span>
+        <span><span class="legend-box edelgas"></span> Edelgase</span>
+        <span><span class="legend-box lanthanoid"></span> Lanthanoide</span>
+        <span><span class="legend-box aktinoid"></span> Aktinoide</span>
+      </div>
+
+      <!-- Infobox -->
+      <div id="infobox" class="mt-5 p-4 rounded-lg bg-base-200 text-sm hidden">
+        <div class="flex items-center gap-4">
+          <div id="ib-sym" class="text-4xl font-bold"></div>
+          <div>
+            <div id="ib-name" class="text-lg font-semibold"></div>
+            <div id="ib-meta" class="opacity-80"></div>
+          </div>
+        </div>
+        <p id="ib-desc" class="mt-2"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUFBAU: PERIODEN & GRUPPEN -->
+<section>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h3 class="card-title">↔️ Perioden (waagerechte Zeilen)</h3>
+        <p>Es gibt <b>7 Perioden</b>. Die Periodennummer sagt dir, wie viele <b>Elektronenschalen</b> ein Atom hat. Wasserstoff (Periode 1) hat 1 Schale, Natrium (Periode 3) hat 3 Schalen usw.</p>
+        <p class="text-sm opacity-80">Von links nach rechts wird innerhalb einer Periode der Atomkern immer „voller" (mehr Protonen), aber es kommt keine neue Schale hinzu.</p>
+      </div>
+    </div>
+    <div class="card bg-base-100 shadow-xl">
+      <div class="card-body">
+        <h3 class="card-title">↕️ Gruppen (senkrechte Spalten)</h3>
+        <p>Es gibt <b>18 Gruppen</b>. Elemente einer Gruppe haben die <b>gleiche Anzahl an Außenelektronen (Valenzelektronen)</b> – deshalb reagieren sie chemisch ähnlich.</p>
+        <p class="text-sm opacity-80">Beispiel: Alle Edelgase (Gruppe 18) haben eine volle Außenschale und sind deshalb extrem reaktionsträge.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EIN ELEMENT LESEN -->
+<section id="lesen">
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title text-2xl">🔎 Ein Element-Kästchen lesen lernen</h2>
+      <p>Jedes Kästchen enthält die wichtigsten Informationen. Am Beispiel <b>Kohlenstoff (C)</b>:</p>
+      <div class="flex flex-col md:flex-row gap-6 items-center mt-3">
+        <div class="nichtmetall rounded-xl p-5 text-center shadow-lg w-44">
+          <div class="text-sm font-semibold">6</div>
+          <div class="text-5xl font-bold">C</div>
+          <div class="text-sm">Kohlenstoff</div>
+          <div class="text-sm">12,011</div>
+        </div>
+        <ul class="steps steps-vertical">
+          <li class="step step-primary"><span class="text-left text-sm"><b>Ordnungszahl 6</b> → 6 Protonen, im neutralen Atom auch 6 Elektronen</span></li>
+          <li class="step step-primary"><span class="text-left text-sm"><b>Symbol C</b> → internationale Abkürzung (lat. <i>Carbo</i>)</span></li>
+          <li class="step step-primary"><span class="text-left text-sm"><b>Name</b> → Kohlenstoff</span></li>
+          <li class="step step-primary"><span class="text-left text-sm"><b>Atommasse 12,011 u</b> → durchschnittliche Masse (wichtig zum Rechnen!)</span></li>
+        </ul>
+      </div>
+      <div class="alert bg-emerald-50 text-emerald-900 border border-emerald-200 mt-4">
+        <span>🧮 <b>Anzahl Neutronen</b> ≈ Atommasse (gerundet) − Ordnungszahl. Für Kohlenstoff: 12 − 6 = <b>6 Neutronen</b>.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDS / PERIODIZITÄT -->
+<section id="trends">
+  <h2 class="text-2xl font-bold mb-4">📈 Periodische Trends – warum „periodisch"?</h2>
+  <p class="mb-4">Viele Eigenschaften wiederholen sich regelmäßig (= periodisch), wenn man dem PSE folgt. Wer diese Trends kennt, kann Eigenschaften <b>vorhersagen</b>, ohne sie auswendig zu lernen.</p>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="card bg-base-100 shadow-xl"><div class="card-body">
+      <h3 class="card-title text-lg">Atomradius</h3>
+      <p class="text-sm">Nimmt nach <b>unten zu</b> (mehr Schalen) und nach <b>rechts ab</b> (stärkere Kernanziehung).</p>
+    </div></div>
+    <div class="card bg-base-100 shadow-xl"><div class="card-body">
+      <h3 class="card-title text-lg">Elektronegativität</h3>
+      <p class="text-sm">„Anziehungskraft" auf Bindungselektronen. Nimmt nach <b>rechts oben zu</b>. Fluor ist Spitzenreiter.</p>
+    </div></div>
+    <div class="card bg-base-100 shadow-xl"><div class="card-body">
+      <h3 class="card-title text-lg">Ionisierungsenergie</h3>
+      <p class="text-sm">Energie, um ein Elektron zu entfernen. Nimmt nach <b>rechts oben zu</b>.</p>
+    </div></div>
+    <div class="card bg-base-100 shadow-xl"><div class="card-body">
+      <h3 class="card-title text-lg">Metallcharakter</h3>
+      <p class="text-sm">Nimmt nach <b>links unten zu</b>. Links Metalle, rechts Nichtmetalle, dazwischen Halbmetalle.</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- WOFÜR -->
+<section id="nutzen">
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title text-2xl">🛠️ Wofür nutzt man das Periodensystem?</h2>
+      <div class="grid md:grid-cols-2 gap-4 mt-2">
+        <div class="p-4 rounded-lg bg-base-200"><b>1. Eigenschaften vorhersagen</b><br><span class="text-sm">Anhand der Position erkennt man, ob ein Element ein Metall ist, wie reaktiv es ist und welche Ionen es bildet.</span></div>
+        <div class="p-4 rounded-lg bg-base-200"><b>2. Chemische Formeln aufstellen</b><br><span class="text-sm">Aus den Valenzelektronen/Wertigkeiten leitet man ab, wie sich Atome verbinden (z. B. H₂O, NaCl, CO₂).</span></div>
+        <div class="p-4 rounded-lg bg-base-200"><b>3. Reaktionen verstehen</b><br><span class="text-sm">Man erkennt, welche Stoffe heftig reagieren (z. B. Alkalimetalle + Wasser) und welche stabil sind.</span></div>
+        <div class="p-4 rounded-lg bg-base-200"><b>4. Rechnungen durchführen</b><br><span class="text-sm">Die Atommassen sind die Grundlage für alle quantitativen Berechnungen (siehe unten).</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECHNEN -->
+<section id="rechnen">
+  <h2 class="text-2xl font-bold mb-4">🧮 Welche Berechnungen macht man mit dem PSE – und was bedeuten sie?</h2>
+  <p class="mb-4">Das PSE liefert die <b>Atommassen</b> und die <b>Wertigkeiten</b>. Damit lässt sich berechnen, <i>wie viel</i> von einem Stoff reagiert. Das ist die Grundlage der gesamten quantitativen Chemie (Stöchiometrie). Klicke die Themen auf:</p>
+
+  <div class="space-y-3">
+
+    <details class="card bg-base-100 shadow-md" open>
+      <summary class="card-body py-4"><span class="font-semibold text-lg">① Molare Masse (M) – die „Wiegekarte" eines Moleküls</span></summary>
+      <div class="px-6 pb-5 text-sm space-y-2">
+        <p>Die molare Masse gibt an, wie viel <b>1 Mol</b> eines Stoffs wiegt (in g/mol). Man addiert einfach die Atommassen aus dem PSE.</p>
+        <div class="mockup-code bg-neutral text-neutral-content text-xs"><pre data-prefix="→"><code>Wasser H₂O:  2·1,008 + 16,00 = 18,02 g/mol</code></pre></div>
+        <p><b>Bedeutung:</b> Sie ist die Brücke zwischen der unsichtbaren Teilchenwelt und der Waage im Labor. 18 g Wasser enthalten genau 1 Mol (≈ 6·10²³) Moleküle.</p>
+      </div>
+    </details>
+
+    <details class="card bg-base-100 shadow-md">
+      <summary class="card-body py-4"><span class="font-semibold text-lg">② Stoffmenge (n) – Teilchen zählen durchs Wiegen</span></summary>
+      <div class="px-6 pb-5 text-sm space-y-2">
+        <p>Formel: <b>n = m / M</b> &nbsp;(Stoffmenge = Masse ÷ molare Masse)</p>
+        <div class="mockup-code bg-neutral text-neutral-content text-xs"><pre data-prefix="→"><code>36 g Wasser → n = 36 / 18,02 = 2 mol</code></pre></div>
+        <p><b>Bedeutung:</b> Chemiker können Atome nicht einzeln zählen. Über die Masse und das PSE bestimmen sie trotzdem genau die <b>Anzahl der Teilchen</b> (1 mol = 6,022·10²³ Teilchen, die Avogadro-Zahl).</p>
+      </div>
+    </details>
+
+    <details class="card bg-base-100 shadow-md">
+      <summary class="card-body py-4"><span class="font-semibold text-lg">③ Stöchiometrie – wie viel Produkt entsteht?</span></summary>
+      <div class="px-6 pb-5 text-sm space-y-2">
+        <p>Aus einer Reaktionsgleichung liest man das <b>Stoffmengenverhältnis</b> ab. Mit den molaren Massen rechnet man Massen um.</p>
+        <div class="mockup-code bg-neutral text-neutral-content text-xs"><pre data-prefix="→"><code>2 H₂ + O₂ → 2 H₂O</code></pre><pre data-prefix="→"><code>2 mol H₂ reagieren mit 1 mol O₂</code></pre></div>
+        <p><b>Bedeutung:</b> So weiß die Industrie genau, wie viel Rohstoff für eine bestimmte Produktmenge nötig ist – kein Verschwenden, keine gefährlichen Überschüsse.</p>
+      </div>
+    </details>
+
+    <details class="card bg-base-100 shadow-md">
+      <summary class="card-body py-4"><span class="font-semibold text-lg">④ Massenanteil & Zusammensetzung</span></summary>
+      <div class="px-6 pb-5 text-sm space-y-2">
+        <p>Man berechnet, zu wie viel Prozent ein Element in einer Verbindung steckt.</p>
+        <div class="mockup-code bg-neutral text-neutral-content text-xs"><pre data-prefix="→"><code>O in H₂O: 16,00 / 18,02 = 88,8 %</code></pre></div>
+        <p><b>Bedeutung:</b> Wichtig z. B. für Düngemittel (Stickstoffgehalt), Erze (Metallgehalt) oder Nährwertangaben.</p>
+      </div>
+    </details>
+
+    <details class="card bg-base-100 shadow-md">
+      <summary class="card-body py-4"><span class="font-semibold text-lg">⑤ Gasvolumen (molares Volumen)</span></summary>
+      <div class="px-6 pb-5 text-sm space-y-2">
+        <p>Unter Normbedingungen nimmt <b>1 mol</b> eines Gases ca. <b>22,4 Liter</b> ein.</p>
+        <div class="mockup-code bg-neutral text-neutral-content text-xs"><pre data-prefix="→"><code>V = n · 22,4 L/mol</code></pre></div>
+        <p><b>Bedeutung:</b> So lässt sich vorhersagen, welches Gasvolumen bei einer Reaktion entsteht – z. B. wie viel CO₂ beim Verbrennen frei wird.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <!-- Mini-Rechner -->
+  <div class="card bg-base-100 shadow-xl mt-6">
+    <div class="card-body">
+      <h3 class="card-title">⚡ Mini-Rechner: Stoffmenge n = m / M</h3>
+      <div class="grid sm:grid-cols-3 gap-3 items-end">
+        <label class="form-control"><span class="label-text text-sm">Masse m (g)</span>
+          <input id="m" type="number" value="36" class="input input-bordered input-sm"></label>
+        <label class="form-control"><span class="label-text text-sm">molare Masse M (g/mol)</span>
+          <input id="M" type="number" value="18.02" class="input input-bordered input-sm"></label>
+        <button onclick="calcN()" class="btn btn-primary btn-sm">Berechnen</button>
+      </div>
+      <div id="nResult" class="mt-3 text-lg font-semibold"></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <div class="card bg-base-100 shadow-xl">
+    <div class="card-body">
+      <h2 class="card-title text-2xl">🧠 Schnelltest – hast du es verstanden?</h2>
+      <div class="space-y-4 mt-2">
+        <div>
+          <p class="font-semibold">1. Was sagt die Ordnungszahl an?</p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <button class="btn btn-sm" onclick="ans(this,false)">Anzahl Neutronen</button>
+            <button class="btn btn-sm" onclick="ans(this,true)">Anzahl Protonen</button>
+            <button class="btn btn-sm" onclick="ans(this,false)">Anzahl Schalen</button>
+          </div>
+        </div>
+        <div>
+          <p class="font-semibold">2. Elemente einer Gruppe haben gemeinsam…</p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <button class="btn btn-sm" onclick="ans(this,true)">gleiche Anzahl Außenelektronen</button>
+            <button class="btn btn-sm" onclick="ans(this,false)">gleiche Atommasse</button>
+            <button class="btn btn-sm" onclick="ans(this,false)">gleiche Farbe</button>
+          </div>
+        </div>
+        <div>
+          <p class="font-semibold">3. Wofür braucht man die molare Masse?</p>
+          <div class="flex flex-wrap gap-2 mt-1">
+            <button class="btn btn-sm" onclick="ans(this,false)">um Farben zu bestimmen</button>
+            <button class="btn btn-sm" onclick="ans(this,true)">um Masse in Teilchenzahl umzurechnen</button>
+            <button class="btn btn-sm" onclick="ans(this,false)">um das Element zu benennen</button>
+          </div>
+        </div>
+      </div>
+      <div id="quizMsg" class="mt-3 text-sm opacity-70">Klicke deine Antwort an.</div>
+    </div>
+  </div>
+</section>
+
+<footer class="text-center text-sm opacity-60 pb-10">
+  Lernmaterial Chemie · Periodensystem für die Oberstufe · interaktiv erstellt
+</footer>
+
+</div>
+
+<script>
+// Vereinfachte Elementdaten (Auswahl mit Kurzinfo)
+const elements = {
+  1:{s:"H",n:"Wasserstoff",m:"1,008",g:1,p:1,c:"nichtmetall",d:"Leichtestes Element, Hauptbestandteil von Sternen und Wasser."},
+  2:{s:"He",n:"Helium",m:"4,003",g:18,p:1,c:"edelgas",d:"Edelgas, leichter als Luft, reaktionsträge."},
+  3:{s:"Li",n:"Lithium",m:"6,94",g:1,p:2,c:"alkali",d:"Alkalimetall, in Akkus verwendet."},
+  4:{s:"Be",n:"Beryllium",m:"9,01",g:2,p:2,c:"erdalkali",d:"Leichtes, hartes Erdalkalimetall."},
+  5:{s:"B",n:"Bor",m:"10,81",g:13,p:2,c:"halbmetall",d:"Halbmetall, in Glas und Halbleitern."},
+  6:{s:"C",n:"Kohlenstoff",m:"12,01",g:14,p:2,c:"nichtmetall",d:"Grundbaustein aller Lebewesen (Diamant, Grafit)."},
+  7:{s:"N",n:"Stickstoff",m:"14,01",g:15,p:2,c:"nichtmetall",d:"78 % der Luft, wichtig für Dünger."},
+  8:{s:"O",n:"Sauerstoff",m:"16,00",g:16,p:2,c:"nichtmetall",d:"Lebensnotwendig für die Atmung, sehr reaktiv."},
+  9:{s:"F",n:"Fluor",m:"19,00",g:17,p:2,c:"halogen",d:"Reaktivstes Element, höchste Elektronegativität."},
+  10:{s:"Ne",n:"Neon",m:"20,18",g:18,p:2,c:"edelgas",d:"Edelgas, leuchtet rot in Leuchtreklamen."},
+  11:{s:"Na",n:"Natrium",m:"22,99",g:1,p:3,c:"alkali",d:"Reagiert heftig mit Wasser, Teil von Kochsalz."},
+  12:{s:"Mg",n:"Magnesium",m:"24,31",g:2,p:3,c:"erdalkali",d:"Leichtmetall, brennt mit heller Flamme."},
+  13:{s:"Al",n:"Aluminium",m:"26,98",g:13,p:3,c:"hauptmetall",d:"Leicht und korrosionsbeständig."},
+  14:{s:"Si",n:"Silicium",m:"28,09",g:14,p:3,c:"halbmetall",d:"Halbmetall, Grundlage der Computerchips."},
+  15:{s:"P",n:"Phosphor",m:"30,97",g:15,p:3,c:"nichtmetall",d:"Wichtig für DNA und Knochen."},
+  16:{s:"S",n:"Schwefel",m:"32,06",g:16,p:3,c:"nichtmetall",d:"Gelb, riecht in Verbindungen unangenehm."},
+  17:{s:"Cl",n:"Chlor",m:"35,45",g:17,p:3,c:"halogen",d:"Giftiges Gas, in Kochsalz und Desinfektion."},
+  18:{s:"Ar",n:"Argon",m:"39,95",g:18,p:3,c:"edelgas",d:"Edelgas, Schutzgas beim Schweißen."},
+  19:{s:"K",n:"Kalium",m:"39,10",g:1,p:4,c:"alkali",d:"Wichtig für Nerven und Muskeln."},
+  20:{s:"Ca",n:"Calcium",m:"40,08",g:2,p:4,c:"erdalkali",d:"Baustein von Knochen und Zähnen."},
+  26:{s:"Fe",n:"Eisen",m:"55,85",g:8,p:4,c:"uebergang",d:"Wichtigstes Gebrauchsmetall, im Blut (Hämoglobin)."},
+  29:{s:"Cu",n:"Kupfer",m:"63,55",g:11,p:4,c:"uebergang",d:"Guter Stromleiter, rötlich."},
+  47:{s:"Ag",n:"Silber",m:"107,87",g:11,p:5,c:"uebergang",d:"Bester elektrischer Leiter, Edelmetall."},
+  79:{s:"Au",n:"Gold",m:"196,97",g:11,p:6,c:"uebergang",d:"Edelmetall, sehr reaktionsträge."},
+  53:{s:"I",n:"Iod",m:"126,90",g:17,p:5,c:"halogen",d:"Wichtig für die Schilddrüse."},
+  54:{s:"Xe",n:"Xenon",m:"131,29",g:18,p:5,c:"edelgas",d:"Schweres Edelgas, in Autoscheinwerfern."},
+  82:{s:"Pb",n:"Blei",m:"207,2",g:14,p:6,c:"hauptmetall",d:"Schweres, weiches, giftiges Metall."}
+};
+
+// Positionsbestimmung im Grid (Spalte = Gruppe, Zeile = Periode)
+const groupToCol = g => g; // 1..18
+
+const table = document.getElementById('ptable');
+// Wir bauen 7 Reihen × 18 Spalten als leere Zellen, dann füllen wir bekannte
+for(let p=1;p<=7;p++){
+  for(let g=1;g<=18;g++){
+    const cell=document.createElement('div');
+    cell.className="cell leer";
+    cell.dataset.p=p; cell.dataset.g=g;
+    table.appendChild(cell);
+  }
+}
+function cellAt(p,g){
+  return [...table.children].find(c=>+c.dataset.p===p && +c.dataset.g===g);
+}
+Object.entries(elements).forEach(([z,e])=>{
+  const cell=cellAt(e.p,e.g);
+  if(!cell) return;
+  cell.className="cell "+e.c;
+  cell.innerHTML=`<span class="num">${z}</span><span class="sym">${e.s}</span>`;
+  cell.title=e.n;
+  cell.onclick=()=>showInfo(z,e);
+  cell.onmouseenter=()=>showInfo(z,e);
+});
+
+function showInfo(z,e){
+  const box=document.getElementById('infobox');
+  box.classList.remove('hidden');
+  document.getElementById('ib-sym').textContent=e.s;
+  document.getElementById('ib-name').textContent=e.n+" (Z="+z+")";
+  document.getElementById('ib-meta').textContent="Atommasse: "+e.m+" u · Gruppe "+e.g+" · Periode "+e.p;
+  document.getElementById('ib-desc').textContent=e.d;
+}
+
+function calcN(){
+  const m=parseFloat(document.getElementById('m').value);
+  const M=parseFloat(document.getElementById('M').value);
+  const out=document.getElementById('nResult');
+  if(!M||M<=0||isNaN(m)){ out.textContent="Bitte gültige Werte eingeben."; return; }
+  const n=m/M;
+  const teilchen=(n*6.022e23);
+  out.innerHTML=`n = ${n.toFixed(3)} mol &nbsp; → &nbsp; ≈ ${teilchen.toExponential(2)} Teilchen`;
+}
+
+function ans(btn,correct){
+  const sib=btn.parentElement.querySelectorAll('button');
+  sib.forEach(b=>b.disabled=true);
+  btn.classList.add(correct?'btn-success':'btn-error');
+  document.getElementById('quizMsg').textContent= correct? "✅ Richtig!" : "❌ Leider falsch – schau nochmal oben nach.";
+}
+</script>
+</body>
+</html>
